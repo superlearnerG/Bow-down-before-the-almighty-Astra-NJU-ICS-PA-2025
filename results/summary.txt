@@ -1,0 +1,37 @@
+PASS SDB, invalid input, 32 watchpoints, ring, snapshot, Spike detach/attach
+PASS 10000/10000 unsigned expressions vs GCC (seed 2025)
+PASS am-kernels/tests/cpu-tests: 35/35 GOOD TRAP
+PASS Spike differential: 35/35 cpu
+PASS riscv-tests-am: 46/46 GOOD TRAP
+PASS Spike differential: 46/46 isa
+PASS Capstone itrace + mtrace + ELF ftrace
+PASS AM hello, dtrace, klib, alu-tests, MicroBench test
+PASS AM keyboard down/up, VGA, yield-os, IRQ and etrace
+PASS AM clock and typing-game keyboard hit/ESC
+PASS Navy dummy, strace, file-test, C++ lifecycle, 56 consecutive execs
+PASS Spike + Sv32 + IRQ + argv/env + heap + fd + 8-bit palette + SDL audio
+PASS PAL engine MKF read, sprite lookup, RLE, palette to framebuffer (synthetic fixture)
+PASS Bird sprite/atlas and sound adapters (synthetic fixture)
+PASS WAV, PNG, two OGG channels + looping; NDL times [500, 1000, 1500, 2000] ms
+PASS Navy keyboard + pixel-exact centered BMP
+PASS Nanos-lite kernel threads + cooperative device yield
+PASS batch: MENU -> system-test -> MENU
+PASS 4 user spaces; preemptive hello; F2/F3/J/F1; NTerm -> /usr/bin/wc -> NTerm
+PASS relay: (17, 176) -> jump (49, 134) -> land (49, 144) -> (121, 112); pause, 9 gems, 3 stages, ALL CLEAR, replay, exit, spike respawn, retry, 19 PCM writes
+PASS relay-nes: (17, 176) -> jump (45, 135) -> land (49, 144) -> (117, 112); pause, 9 gems, 3 stages, ALL CLEAR, replay, exit to MENU
+PASS Neon Relay: all three starting frames match pixel-for-pixel after palette mapping
+PASS Neon Relay: preemptive F2 game -> F3 release D -> F2 stable frame -> NTerm -> F1
+PASS Navy native NWM: five compositor frames
+PASS ONScripter script, font, cursor images, timer and return to menu
+PASS FCEUX NROM, ONScripter --version, silent NPlayer, OSLab0, Navy MicroBench
+PASS native glibc vs klib and AM-native disk file-test
+PASS GDB read-only mapping, inline linkage, dummy, source counts
+PASS RT-Thread startup and shell
+PASS NEMU on NEMU: nested hello
+PASS 512-byte disk backend file-test
+95f7fbfc8d3141e806c80e27d8fd23183ccf403c5a89155975697c90a2727d51  nemu/build/riscv32-nemu-interpreter
+05becc53f4b340e144a8ecf3ff6bedc482031aac6378f10bb49c2d940c5a4cf5  nanos-lite/build/nanos-lite-riscv32-nemu.bin
+f9ee3be487de3f017ad325e07d884fd7cfdef214a1a3db3c1f49a04b76fe6c4e  navy-apps/build/ramdisk.img
+688237e20f27b6565cedb7db088b63ac46c3f8a5f79b4200cffa54903655ed0d  fceux-am/nes/rom/relay.nes
+e860d29934778e1f465160b5aa38ebc5d0ffe52659ca65788ea45e0ce4fe21de  fceux-am/nes/relay/build/relay.mkf
+PASS test-full completed
