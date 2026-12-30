@@ -1,0 +1,27 @@
+#!/bin/bash
+# Local process environment only. Can be invoked from any directory.
+set -eu
+export PA_HOME="$(cd "$(dirname "$0")" && pwd)"
+export NEMU_HOME="$PA_HOME/nemu" AM_HOME="$PA_HOME/abstract-machine" NAVY_HOME="$PA_HOME/navy-apps"
+export AM_KERNELS_HOME="$PA_HOME/am-kernels"
+tc="$PA_HOME/.local-toolchain/root/usr"
+if [[ -x "$tc/bin/make" ]]; then
+  export PATH="$tc/bin:$PATH"
+  export LD_LIBRARY_PATH="$tc/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+  export LIBRARY_PATH="$tc/lib/x86_64-linux-gnu${LIBRARY_PATH:+:$LIBRARY_PATH}"
+  export BISON_PKGDATADIR="$tc/share/bison" M4="$tc/bin/m4"
+  export CPATH="$PA_HOME/.local-toolchain/host-include${CPATH:+:$CPATH}"
+  export PYTHONPATH="$tc/lib/python3/dist-packages${PYTHONPATH:+:$PYTHONPATH}"
+fi
+export LC_ALL=C
+cd "$PA_HOME"
+if [[ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" || "${1:-}" == test* ]]; then
+  export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+fi
+case "${1:-build}" in
+  nwm) shift; exec python3 tools/nwm.py "$@" ;;
+  game) shift; exec make run mainargs=/bin/relay "$@" ;;
+  build|run|test|test-full|test-game|nemu|image|spike|report)
+    exec make "${@:-build}" ;;
+  *) exec "$@" ;;
+esac

@@ -1,0 +1,16 @@
+# Only the core and RISC-V backend are built. cs.c includes every Module.h.
+/repo/*
+!/repo/.gitignore
+!/repo/*.c
+!/repo/*.h
+!/repo/*.mk
+!/repo/Makefile
+!/repo/LICENSE*.TXT
+!/repo/CREDITS.TXT
+!/repo/README.md
+!/repo/capstone.pc.in
+!/repo/include/
+!/repo/arch/
+/repo/arch/*/*
+!/repo/arch/*/*Module.h
+!/repo/arch/RISCV/*

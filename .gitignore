@@ -1,0 +1,57 @@
+# Local toolchain, downloaded packages and temporary experiments
+.local-toolchain/
+
+# Build products and compiler caches
+**/build/
+**/.result
+**/__pycache__/
+*.pyc
+*.o
+*.a
+*.d
+!*/**/init.d/
+*.elf
+*.gch
+*.so
+*.so.*
+*.tmp
+*.swp
+*.swo
+a.out
+
+# Generated NEMU configuration and Nanos-lite file indexes
+nemu/.config
+nemu/.config.old
+nemu/include/config/
+nemu/include/generated/
+nanos-lite/src/files.h
+nanos-lite/src/syscall.h
+
+# Locally compiled PA0 host smoke binaries
+tests/pa0/hello
+tests/pa0/readonly
+
+# The game cartridge and MKF are rebuilt from the tracked level and tile sources.
+fceux-am/nes/gen/
+fceux-am/nes/rom/*.nes
+
+# Navy's installed binaries, generated test data, slides and game links
+navy-apps/fsimg/bin/
+navy-apps/fsimg/usr/
+navy-apps/fsimg/share/test/
+navy-apps/fsimg/share/games/
+navy-apps/fsimg/share/slides/
+
+# Optional upstream manuals and binary distributions.
+/rt-thread-am/documentation/
+/riscv-tests-am/debug/bin/*.axf
+/riscv-tests-am/debug/targets/SiFive/HiFiveUnleashed_setup.bin
+
+# Raw framebuffer captures and machine logs can contain local paths.
+results/*.ppm
+results/*.log
+results/*.trace
+
+# Editor and OS metadata
+.DS_Store
+Thumbs.db

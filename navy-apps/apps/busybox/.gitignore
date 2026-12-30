@@ -1,0 +1,4 @@
+!config/nanos-lite.config
+!patch/diff.patch
+/repo/testsuite/
+/repo/qemu_multiarch_testing/
